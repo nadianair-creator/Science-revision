@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year 6 Science Mastery Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 190px;
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.4s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-radius: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+        .flip-card-front {
+            background-color: #ffffff;
+            border: 2px solid #e2e8f0;
+        }
+        .flip-card-back {
+            color: #ffffff;
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-50 border-b border-indigo-500/20">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">🚀</span>
+                <div>
+                    <h1 class="font-black text-xl tracking-tight bg-gradient-to-r from-indigo-400 to-emerald-400 bg-clip-text text-transparent">Science Revision Ecosystem</h1>
+                    <p class="text-xs text-slate-400 font-mono uppercase tracking-wider">Year 6 Mastery Framework</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-mono text-slate-400 font-bold hidden sm:inline">Active Unit:</span>
+                <select id="topic-selector" onchange="changeTopic(this.value)" class="bg-slate-800 border border-slate-700 text-indigo-300 font-bold text-xs rounded-xl px-3 py-2 outline-none cursor-pointer hover:bg-slate-750 transition-all">
+                    <option value="cells">🌿 1. Cells and Microscopes</option>
+                    <option value="skills">📊 2. Science Skills & Variables</option>
+                    <option value="chemical">🧪 3. Chemical and Physical Changes</option>
+                    <option value="energy">⚡ 4. Energy Stores & Transfers</option>
+                    <option value="particles">🧱 5. Particle Model of Matter</option>
+                    <option value="body">🫁 6. Human Body Systems</option>
+                    <option value="forces">🍎 7. Forces, Weight & Moments</option>
+                </select>
+            </div>
+        </div>
+
+        <nav class="bg-slate-950 border-t border-slate-800 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 flex space-x-1 py-2 text-xs font-bold min-w-max">
+                <button data-tab="overview" class="nav-btn px-4 py-2 rounded-lg bg-indigo-600 text-white transition-colors">🏛️ Overview Hub</button>
+                <button data-tab="personae" class="nav-btn px-4 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">🎭 Dramatis Personae</button>
+                <button data-tab="vocab" class="nav-btn px-4 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">🃏 Vocabulary Cards</button>
+                <button data-tab="coach" class="nav-btn px-4 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">🧮 Analytical Coach</button>
+                <button data-tab="quiz" class="nav-btn px-4 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">⏱ Revision Quiz</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-6">
+        
+        <section id="mod-overview" class="view-section active space-y-6">
+            <div class="bg-gradient-to-r from-indigo-900 to-slate-900 rounded-3xl p-6 text-white shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="text-xs font-mono text-indigo-400 bg-indigo-950/60 px-3 py-1 rounded-full font-bold uppercase tracking-wider">Active Learning Workspace</span>
+                    <h2 id="overview-title" class="text-2xl font-black tracking-tight">Cells and Microscopes Hub</h2>
+                    <p class="text-slate-300 text-xs max-w-xl">Use the dynamic checklist below to self-assess your confidence. Tick off elements once you are ready to test your knowledge in the Master Quiz.</p>
+                </div>
+                <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700/60 text-center min-w-[160px]">
+                    <div id="overview-progress-percent" class="text-3xl font-mono font-black text-emerald-400">0%</div>
+                    <div class="text-[10px] text-slate-400 font-mono font-bold uppercase mt-1 tracking-wide">Topic Target Progress</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-2 space-y-4">
+                    <div class="border-b border-slate-100 pb-2">
+                        <h3 class="font-black text-slate-900 text-sm">Target Core Knowledge Criteria</h3>
+                    </div>
+                    <ul id="checklist-items" class="space-y-3 text-xs text-slate-700 font-semibold">
+                        </ul>
+                </div>
+                
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-inner space-y-4 h-fit">
+                    <div class="border-b border-slate-200 pb-2">
+                        <h3 class="font-black text-slate-900 text-sm text-indigo-950">Required Laboratory Investigations</h3>
+                    </div>
+                    <ul id="investigation-items" class="space-y-3 text-xs text-slate-800 font-medium leading-relaxed">
+                        </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="mod-personae" class="view-section space-y-4">
+            <div class="border-b border-slate-200 pb-2">
+                <h2 class="text-lg font-black text-slate-900">🎭 Dramatis Personae: Pioneers of Scientific Inquiry</h2>
+                <p class="text-slate-500 text-xs">Meet the key historical thinkers and scientists responsible for discovering these fundamental core principles.</p>
+            </div>
+            <div id="personae-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+                </div>
+        </section>
+
+        <section id="mod-vocab" class="view-section space-y-4">
+            <div class="border-b border-slate-200 pb-2">
+                <h2 class="text-lg font-black text-slate-900">🃏 Interactive Vocabulary Memory Cards</h2>
+                <p class="text-slate-500 text-xs">Click any core keyword terminology card to flip it over and verify its definition.</p>
+            </div>
+            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+                </div>
+        </section>
+
+        <section id="mod-coach" class="view-section space-y-6">
+            <div class="border-b border-slate-200 pb-2">
+                <h2 class="text-lg font-black text-slate-900">🧮 The Analytical Coach: Formula Application Room</h2>
+                <p class="text-slate-500 text-xs">Practice processing scientific calculations using the interactive calculators below.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase font-mono">Microscopy Coach</span>
+                    <h3 class="font-black text-slate-900 text-sm">Magnification Formula</h3>
+                    <p class="text-[11px] text-slate-500 font-mono">Magnification = Image Size ÷ Actual Size</p>
+                    <div class="space-y-2 text-xs font-bold text-slate-700">
+                        <label class="block">Measured Image Size (mm): <input id="calc-img-size" type="number" value="30" class="w-full mt-1 p-2 border border-slate-200 rounded-lg font-mono outline-indigo-500"></label>
+                        <label class="block">Real Actual Size (mm): <input id="calc-act-size" type="number" value="0.6" step="0.1" class="w-full mt-1 p-2 border border-slate-200 rounded-lg font-mono outline-indigo-500"></label>
+                    </div>
+                    <button onclick="calcMagnification()" class="w-full bg-blue-600 text-white text-xs font-bold py-2.5 rounded-xl hover:bg-blue-700 transition-colors">Compute Scale Factor</button>
+                    <div id="res-mag" class="p-3 bg-slate-50 text-xs font-mono font-bold text-slate-800 rounded-xl border text-center">Result: x50.0</div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase font-mono">Matter Coach</span>
+                    <h3 class="font-black text-slate-900 text-sm">Density Formula</h3>
+                    <p class="text-[11px] text-slate-500 font-mono">Density = Mass ÷ Volume</p>
+                    <div class="space-y-2 text-xs font-bold text-slate-700">
+                        <label class="block">Measured Mass (g): <input id="calc-mass" type="number" value="250" class="w-full mt-1 p-2 border border-slate-200 rounded-lg font-mono outline-indigo-500"></label>
+                        <label class="block">Displaced Volume (cm³): <input id="calc-vol" type="number" value="50" class="w-full mt-1 p-2 border border-slate-200 rounded-lg font-mono outline-indigo-500"></label>
+                    </div>
+                    <button onclick="calcDensity()" class="w-full bg-emerald-600 text-white text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-700 transition-colors">Compute Spatial Density</button>
+                    <div id="res-den" class="p-3 bg-slate-50 text-xs font-mono font-bold text-slate-800 rounded-xl border text-center">Result: 5.00 g/cm³</div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase font-mono">Dynamics Coach</span>
+                    <h3 class="font-black text-slate-900 text-sm">Weight Formula</h3>
+                    <p class="text-[11px] text-slate-500 font-mono">Weight = Mass × Gravity (10 N/kg)</p>
+                    <div class="space-y-2 text-xs font-bold text-slate-700">
+                        <label class="block">Object Mass (kg): <input id="calc-wmass" type="number" value="8.5" class="w-full mt-1 p-2 border border-slate-200 rounded-lg font-mono outline-indigo-500"></label>
+                        <label class="block">Gravitational Field constant: <input id="calc-grav" type="number" value="10" disabled class="w-full mt-1 p-2 bg-slate-100 border border-slate-200 rounded-lg text-slate-400 font-mono"></label>
+                    </div>
+                    <button onclick="calcWeight()" class="w-full bg-purple-600 text-white text-xs font-bold py-2.5 rounded-xl hover:bg-purple-700 transition-colors">Compute Downward Force</button>
+                    <div id="res-weight" class="p-3 bg-slate-50 text-xs font-mono font-bold text-slate-800 rounded-xl border text-center">Result: 85.0 N</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mod-quiz" class="view-section">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 max-w-3xl mx-auto">
+                <div class="border-b border-slate-200 pb-3 mb-6">
+                    <h2 class="text-xl font-black text-slate-900">⏱ Comprehensive 15-Question Revision Quiz</h2>
+                    <p class="text-slate-500 text-xs">Evaluates performance criteria based on your curriculum framework.</p>
+                </div>
+
+                <div id="quiz-intro" class="text-center py-6 space-y-4">
+                    <div class="text-4xl">🎯</div>
+                    <h3 class="font-bold text-slate-800 text-sm">Ready to begin your 15-question evaluation challenge?</h3>
+                    <button onclick="startQuiz()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-md">
+                        Begin Evaluation Run
+                    </button>
+                </div>
+
+                <div id="quiz-active" class="hidden space-y-4">
+                    <div class="flex justify-between items-center text-xs text-slate-400 font-mono font-bold">
+                        <span id="quiz-progress">Question 1 of 15</span>
+                        <span id="quiz-score-live" class="text-indigo-600">Current Score: 0</span>
+                    </div>
+                    <div id="quiz-question" class="text-base font-bold text-slate-900 leading-snug"></div>
+                    <div id="quiz-options" class="grid grid-cols-1 gap-2 pt-2"></div>
+                    <div id="quiz-feedback" class="hidden p-4 rounded-xl text-xs leading-relaxed font-medium border"></div>
+                    <div class="flex justify-end pt-2">
+                        <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-5 py-2.5 bg-slate-900 text-white rounded-lg text-xs font-bold hover:bg-slate-800 transition-colors">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-result" class="hidden text-center py-8 space-y-4">
+                    <h3 class="text-lg font-black text-slate-900">Evaluation Finished!</h3>
+                    <p class="text-slate-500 text-xs">Your performance score is:</p>
+                    <div id="quiz-final-score" class="text-5xl font-mono font-black text-slate-900">0 / 15</div>
+                    <p id="quiz-performance-comment" class="text-xs font-bold text-indigo-600 max-w-md mx-auto"></p>
+                    <button onclick="resetQuiz()" class="px-5 py-2 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg hover:bg-slate-200 transition-colors">
+                        Restart Assessment
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs font-mono border-t border-slate-800">
+        <p>Year 6 Core Curriculum Science Revision App Terminal Engine</p>
+    </footer>
+
+    <script>
+        const topicData = {
+            cells: {
+                title: "Cells and Microscopes Hub",
+                color: "border-blue-600",
+                backColor: "bg-blue-950",
+                checklist: [
+                    "Understand that a cell is the basic functional unit of life.",
+                    "Identify animal cell structures: cell membrane, cytoplasm, nucleus, and mitochondria.",
+                    "Identify plant cell structures: cell wall, chloroplast, and permanent vacuole.",
+                    "Differentiate between single-celled unicellular and multi-celled multicellular organisms.",
+                    "Safely load and focus a sample specimen slide using a standard light microscope.",
+                    "Calculate total spatial system magnification using: Image Size ÷ Actual Size.",
+                    "Map out the organizational hierarchy: cells → tissues → organs → organ systems → organism."
+                ],
+                investigations: [
+                    "Preparing and observing clear onion layer epidermis slides under a microscope.",
+                    "Drawing and accurately labeling cellular structures with calculated magnification scale ratios."
+                ],
+                personae: [
+                    { name: "Robert Hooke", era: "1665", role: "Coined the term 'Cell'", details: "Looked at dead plant cork tissue through an early compound microscope structure and thought the small chambers looked like living cells." },
+                    { name: "Antonie van Leeuwenhoek", era: "1670s", role: "Discovered Microscopic Organisms", details: "Crafted high-power single lens instruments to observe active unicellular organisms moving in pond water collections." }
+                ],
+                vocab: [
+                    { term: "Cell", def: "The basic structural and biological unit of all living organisms." },
+                    { term: "Nucleus", def: "The control centre containing genetic material (DNA) that coordinates cellular operations." },
+                    { term: "Mitochondria", def: "Organelles where aerobic respiration converts glucose into usable energy." },
+                    { term: "Chloroplast", def: "Plant organelles containing green chlorophyll pigment that carry out photosynthesis." }
+                ]
+            },
+            skills: {
+                title: "Science Skills & Variables Hub",
+                color: "border-slate-500",
+                backColor: "bg-slate-800",
+                checklist: [
+                    "Formulate a structured testable experimental prediction or hypothesis.",
+                    "Isolate the independent variable, dependent variable, and constant control variables.",
+                    "Establish a rigorous fair test criteria by locking down baseline conditions.",
+                    "Isolate and remove anomalous experimental data points.",
+                    "Differentiate clearly between spatial measurement Accuracy and Precision definitions."
+                ],
+                investigations: [
+                    "Isolating operational variables to build an objective and clean experimental workspace.",
+                    "Plotting line graphs for continuous variables vs bar graphs for discrete categoric variables."
+                ],
+                personae: [
+                    { name: "Sir Francis Bacon", era: "1620", role: "The Scientific Method Founder", details: "Argued that true knowledge must be gained through structured, repeatable experiments rather than pure guesswork." }
+                ],
+                vocab: [
+                    { term: "Independent Variable", def: "The singular experimental condition factor intentionally altered to observe effects." },
+                    { term: "Dependent Variable", def: "The factor being monitored, measured, and tracked as experimental data output." },
+                    { term: "Accuracy", def: "How closely a recorded experimental measurement lines up against the true absolute target value." },
+                    { term: "Precision", def: "How tightly clustered repeated measurement readings are to one another." }
+                ]
+            },
+            chemical: {
+                title: "Chemical and Physical Changes Hub",
+                color: "border-teal-600",
+                backColor: "bg-teal-950",
+                checklist: [
+                    "Identify a physical change by its general lack of new molecular products.",
+                    "Identify a chemical change via indicators: color shifts, gas generation, or thermal shifts.",
+                    "Categorize modifications as strictly reversible phase transitions or irreversible reactions.",
+                    "Apply the Law of Conservation of Mass directly to matter tracking equations."
+                ],
+                investigations: [
+                    "Comparing chemical combustion properties against basic structural physical phase alterations.",
+                    "Tracking closed mass metrics before and after gaseous chemical reactions."
+                ],
+                personae: [
+                    { name: "Antoine Lavoisier", era: "1789", role: "Law of Conservation of Mass", details: "Proved that mass remains constant during chemical reactions, showing that the total starting mass equals the total final mass." }
+                ],
+                vocab: [
+                    { term: "Exothermic", def: "A chemical reaction that releases internal energy as heat into the environment." },
+                    { term: "Endothermic", def: "A chemical process that absorbs thermal energy from its immediate surroundings." },
+                    { term: "Precipitate", def: "An insoluble solid powder generated by reacting together two liquid solutions." }
+                ]
+            },
+            energy: {
+                title: "Energy Stores & Transfers Hub",
+                color: "border-amber-500",
+                backColor: "bg-amber-950",
+                checklist: [
+                    "Classify major mechanical, thermal, gravitational potential, and chemical energy stores.",
+                    "Track movement vectors via thermal, electrical, mechanical, or radiant wave pathways.",
+                    "Enforce the fundamental Law of Conservation of Energy across real systems.",
+                    "Construct structural analysis calculations evaluating total machine efficiency ratios.",
+                    "Model thermal movement via conduction behaviors, convection fluids, and radiant waves."
+                ],
+                investigations: [
+                    "Evaluating material types to rank their relative thermal insulation performance.",
+                    "Mapping real machinery system workflows using formal visual Sankey arrow metrics."
+                ],
+                personae: [
+                    { name: "James Prescott Joule", era: "1843", role: "Proved Energy Conservation", details: "Showed mechanical work directly converts into thermal energy, which is why energy units are named 'Joules'." }
+                ],
+                vocab: [
+                    { term: "Conservation of Energy", def: "Energy can never be created or destroyed; it can only transition between different stores." },
+                    { term: "Conduction", def: "Thermal transfer through materials via direct microscopic particle contact collisions." },
+                    { term: "Convection", def: "Heat transfer driving fluid circular current configurations within liquid or gas matter." }
+                ]
+            },
+            particles: {
+                title: "Particle Model of Matter Hub",
+                color: "border-emerald-600",
+                backColor: "bg-emerald-950",
+                checklist: [
+                    "Model molecular packing patterns across classical Solid, Liquid, and Gas phases.",
+                    "Describe spacing adjustments taking place as materials undergo thermal expansion.",
+                    "Map structural transitions including melting, evaporation, condensation, and sublimation.",
+                    "Calculate operational item density metrics using: Density = Mass ÷ Volume."
+                ],
+                investigations: [
+                    "Tracking chemical crystal diffusion rates across hot vs cold fluid media.",
+                    "Extracting true sample object density indexes through liquid displacement steps."
+                ],
+                personae: [
+                    { name: "John Dalton", era: "1803", role: "Modern Atomic Theory", details: "Proposed that all matter is built from tiny, indivisible spherical units called atoms, creating the foundation for the particle model." }
+                ],
+                vocab: [
+                    { term: "Sublimation", def: "A phase transition directly from a solid state to a gas state without turning into a liquid first." },
+                    { term: "Diffusion", def: "The net movement of particles from a region of high concentration down to a low concentration region." },
+                    { term: "Density", def: "The measurement of how much mass is contained within a specific unit of volume." }
+                ]
+            },
+            body: {
+                title: "Human Body Systems Hub",
+                color: "border-red-600",
+                backColor: "bg-red-950",
+                checklist: [
+                    "Identify the major organs and functions of the digestive tract.",
+                    "Trace systemic circulatory flow paths powered by structural heart chambers.",
+                    "Differentiate between high-pressure arteries, lower-pressure veins, and thin capillaries.",
+                    "Isolate operational roles for red cells, white cells, liquid plasma, and clotting platelets."
+                ],
+                investigations: [
+                    "Mapping nutrient absorption mechanics across functional organ diagrams.",
+                    "Tracking pulse rate changes before and after aerobic exercise."
+                ],
+                personae: [
+                    { name: "William Harvey", era: "1628", role: "Discovered Blood Circulation", details: "Proved that the heart acts as a muscular pump pushing blood through a closed loop system of arteries and veins." }
+                ],
+                vocab: [
+                    { term: "Artery", def: "Thick, elastic blood vessels that transport pressurized oxygenated blood away from the heart." },
+                    { term: "Capillary", def: "Microscopic, single-cell thick vessels facilitating nutrient and gas exchange between blood and tissue cells." },
+                    { term: "Platelets", def: "Cell fragments that trigger clotting mechanisms to stop bleeding at wound sites." }
+                ]
+            },
+            forces: {
+                title: "Forces, Weight & Moments Hub",
+                color: "border-purple-600",
+                backColor: "bg-purple-950",
+                checklist: [
+                    "Differentiate between contact interactions and non-contact fields.",
+                    "Differentiate between mass (kg) and gravitational weight forces (Newtons).",
+                    "Calculate net vector adjustments to establish resultant balanced force conditions.",
+                    "Apply Hooke's Law spring elongation logic up to elastic yield thresholds.",
+                    "Calculate rotational turning effects using: Moment = Force × Perpendicular Distance."
+                ],
+                investigations: [
+                    "Testing spring extensions to find where Hooke's Law elastic limits are reached.",
+                    "Using mechanical spring scales to measure dynamic frictional forces across different surfaces."
+                ],
+                personae: [
+                    { name: "Sir Isaac Newton", era: "1687", role: "Formulated Laws of Motion & Gravity", details: "Connected gravity on Earth with the movement of planets, and established the units used to measure force." },
+                    { name: "Robert Hooke", era: "1678", role: "Discovered Hooke's Law", details: "Proved that the extension of a spring is directly proportional to the pulling force applied to it." }
+                ],
+                vocab: [
+                    { term: "Resultant Force", def: "The single overall force remaining after combining all acting vector values." },
+                    { term: "Moment", def: "The turning effect of a force rotating around a fixed pivot point." },
+                    { term: "Pivot", def: "The fixed central point or fulcrum around which a rotational turning movement takes place." }
+                ]
+            }
+        };
+
+        const masterQuizQuestions = [
+            { q: "Which organelle is found only in plant cells and contains chlorophyll to serve as the site of photosynthesis?", o: ["Mitochondria", "Chloroplast", "Vacuole", "Cell wall"], a: 1, e: "Chloroplasts house chlorophyll molecules which harvest radiant photons to synthesize sugars." },
+            { q: "A student measures a temperature three times as 23.1°C, 23.2°C, and 23.1°C. The actual true value is 27.5°C. How are these results described?", o: ["Accurate but not precise", "Both accurate and precise", "Precise but not accurate", "Neither accurate nor precise"], a: 2, e: "They are precise due to tight clustering, but inaccurate due to distance away from truth benchmarks." },
+            { q: "During a chemical reaction, a student notices that the test tube becomes noticeably hot to touch. What term describes this?", o: ["Endothermic", "Exothermic", "Reversible", "Physical change"], a: 1, e: "Exothermic processes discharge internal bond potential energy as outbound thermal warmth." },
+            { q: "What does the Law of Conservation of Mass state happens to matter during a chemical change?", o: ["Total mass increases as new matter forms", "Total mass decreases if gas forms", "Total mass of reactants equals total mass of products", "Mass fluctuates randomly"], a: 2, e: "Atoms are simply rearranged during a chemical reaction, meaning the final total mass remains unchanged." },
+            { q: "An object is lifted up onto a high shelf and remains stationary. Which energy store has increased?", o: ["Kinetic store", "Gravitational potential store", "Thermal store", "Elastic potential store"], a: 1, e: "Lifting work elevates positions inside field thresholds, filling gravitational potential stores." },
+            { q: "What is the correct definition of thermal energy transfer via radiation?", o: ["Transfer through a solid material via particle collisions", "Transfer via bulk moving fluids or gases", "Transfer by electromagnetic waves requiring no particle medium", "The useful fraction of total energy output"], a: 2, e: "Radiant infrared heat relies on wave energy propagation, requiring no structural material channel to move." },
+            { q: "Which state of matter has a fixed volume but no fixed shape, allowing particles to flow past one another?", o: ["Solid", "Liquid", "Gas", "Plasma"], a: 1, e: "Liquids bind particles closely together while allowing them to slide past one another to fit shapes." },
+            { q: "What is the term for a state change directly from a solid to a gas, completely skipping the liquid phase?", o: ["Evaporation", "Condensation", "Sublimation", "Boiling"], a: 2, e: "Sublimation skips standard intermediate liquefaction entirely (e.g. frozen carbon dioxide vaporization)." },
+            { q: "A solid block has a mass of 200g and a volume of 40cm³. Calculate its density (Density = Mass ÷ Volume).", o: ["0.2 g/cm³", "5 g/cm³", "240 g/cm³", "8000 g/cm³"], a: 1, e: "200 grams divided by 40 cubic centimeters equals 5 grams per cubic centimeter." },
+            { q: "Which specific blood vessels carry blood away from the heart and feature thick, muscular walls?", o: ["Veins", "Capillaries", "Arteries", "Plasma"], a: 2, e: "Arteries handle high-pressure pulses moving directly away from the pumping heart." },
+            { q: "What is the primary function of blood platelets within the human circulatory system?", o: ["To transport oxygen via hemoglobin", "To defend the body from entering pathogens", "To help blood clot at a wound site", "To carry dissolved glucose fluid"], a: 2, e: "Platelet cellular fragments plug tears in vessel structures to prevent blood loss." },
+            { q: "Which of the following forces is classified as a non-contact force?", o: ["Friction", "Air resistance", "Gravity", "Normal force"], a: 2, e: "Gravity exerts force fields pulling mass configurations over open space without needing contact." },
+            { q: "An object has a mass of 10kg on Earth. If gravitational strength is 10 N/kg, what is its Weight (W = m x g)?", o: ["1 N", "10 kg", "100 N", "0 N"], a: 2, e: "Weight = 10 kilograms times 10 Newtons per kilogram gravitational strength = 100 Newtons." },
+            { q: "What happens to the movement of an object when the forces acting on it are completely balanced?", o: ["It must immediately stop moving", "Its motion will not change (remains still or moves at constant speed)", "It will accelerate rapidly", "It will deform its shape permanently"], a: 1, e: "Balanced forces create a net zero resultant force, so the object stays in its current state of motion." },
+            { q: "What is the scientific term for the fixed point about which an object rotates when a moment is applied?", o: ["Lever", "Pivot", "Newton-metre", "Elastic limit"], a: 1, e: "The pivot point serves as the anchor point around which turning moments rotate." }
+        ];
+
+        let activeTopicKey = 'cells';
+        let quizState = { activeIndex: 0, score: 0, checked: false };
+
+        // NAVIGATION ARCHITECTURE MANAGEMENT
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.nav-btn').forEach(b => b.className = "nav-btn px-4 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors");
+                btn.className = "nav-btn px-4 py-2 rounded-lg bg-indigo-600 text-white transition-colors";
+                
+                document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+                document.getElementById(`mod-${btn.getAttribute('data-tab')}`).classList.add('active');
+            });
+        });
+
+        function changeTopic(newTopicKey) {
+            activeTopicKey = newTopicKey;
+            renderAllModules();
+        }
+
+        function calculateChecklistProgress() {
+            const boxes = document.querySelectorAll('#checklist-items input[type="checkbox"]');
+            if(boxes.length === 0) return;
+            let checkedCount = 0;
+            boxes.forEach(b => { if(b.checked) checkedCount++; });
+            const percentage = Math.round((checkedCount / boxes.length) * 100);
+            document.getElementById('overview-progress-percent').innerText = `${percentage}%`;
+        }
+
+        function renderAllModules() {
+            const data = topicData[activeTopicKey];
+            document.getElementById('overview-title').innerText = data.title;
+
+            // 1. OVERVIEW HUB - CHECKLIST RUNTIME
+            const checkListContainer = document.getElementById('checklist-items');
+            checkListContainer.innerHTML = '';
+            data.checklist.forEach(item => {
+                const li = document.createElement('li');
+                li.className = "flex items-start gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-100";
+                li.innerHTML = `
+                    <input type="checkbox" class="mt-0.5 accent-indigo-600 h-4 w-4 cursor-pointer rounded">
+                    <span>${item}</span>
+                `;
+                li.querySelector('input').addEventListener('change', calculateChecklistProgress);
+                checkListContainer.appendChild(li);
+            });
+            document.getElementById('overview-progress-percent').innerText = "0%";
+
+            // 2. OVERVIEW HUB - INVESTIGATIONS RUNTIME
+            const investContainer = document.getElementById('investigation-items');
+            investContainer.innerHTML = '';
+            data.investigations.forEach(item => {
+                investContainer.innerHTML += `
+                    <li class="bg-white p-3 rounded-xl border border-slate-200 flex items-start gap-2 shadow-sm">
+                        <span class="text-indigo-600 font-bold">🧪</span>
+                        <span>${item}</span>
+                    </li>
+                `;
+            });
+
+            // 3. DRAMATIS PERSONAE MODULE RUNTIME
+            const personaeGrid = document.getElementById('personae-grid');
+            personaeGrid.innerHTML = '';
+            data.personae.forEach(p => {
+                personaeGrid.innerHTML += `
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex justify-between items-start border-b border-slate-100 pb-2">
+                            <div>
+                                <h4 class="font-black text-slate-900 text-sm">${p.name}</h4>
+                                <p class="text-[10px] text-indigo-600 font-bold uppercase tracking-wider font-mono">${p.role}</p>
+                            </div>
+                            <span class="bg-slate-100 text-slate-600 font-mono text-[9px] font-bold px-2 py-0.5 rounded">${p.era}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">${p.details}</p>
+                    </div>
+                `;
+            });
+
+            // 4. VOCABULARY CARDS RUNTIME
+            const vocabGrid = document.getElementById('vocab-grid');
+            vocabGrid.innerHTML = '';
+            data.vocab.forEach(v => {
+                const card = document.createElement('div');
+                card.className = "flip-card";
+                card.innerHTML = `
+                    <div class="flip-card-inner" onclick="this.parentElement.classList.toggle('flipped')">
+                        <div class="flip-card-front border-t-4 ${data.color}">
+                            <span class="text-[9px] font-mono tracking-widest text-slate-400 uppercase font-bold">Core Vocabulary</span>
+                            <h4 class="font-black text-slate-900 text-sm mt-1 tracking-tight">${v.term}</h4>
+                            <span class="text-[9px] text-indigo-600 font-bold mt-4 uppercase font-mono bg-indigo-50 px-2 py-0.5 rounded">Reveal Definition 🔍</span>
+                        </div>
+                        <div class="flip-card-back ${data.backColor} p-4 text-left flex flex-col justify-between">
+                            <div>
+                                <span class="text-[9px] font-mono text-indigo-300 uppercase font-bold">Scientific Definition:</span>
+                                <p class="text-xs font-medium text-slate-100 mt-1.5 leading-relaxed">${v.def}</p>
+                            </div>
+                            <span class="text-[8px] text-slate-400/80 font-mono text-center w-full pt-1">Click to turn back</span>
+                        </div>
+                    </div>
+                `;
+                vocabGrid.appendChild(card);
+            });
+        }
+
+        // COACH ENGINE CALCULATIONS
+        function calcMagnification() {
+            const img = parseFloat(document.getElementById('calc-img-size').value) || 0;
+            const act = parseFloat(document.getElementById('calc-act-size').value) || 1;
+            document.getElementById('res-mag').innerText = `Result: x${(img / act).toFixed(1)}`;
+        }
+        function calcDensity() {
+            const mass = parseFloat(document.getElementById('calc-mass').value) || 0;
+            const vol = parseFloat(document.getElementById('calc-vol').value) || 1;
+            document.getElementById('res-den').innerText = `Result: ${(mass / vol).toFixed(2)} g/cm³`;
+        }
+        function calcWeight() {
+            const wmass = parseFloat(document.getElementById('calc-wmass').value) || 0;
+            document.getElementById('res-weight').innerText = `Result: ${(wmass * 10).toFixed(1)} N`;
+        }
+
+        // REVISION QUIZ CORE ENGINE
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            quizState.activeIndex = 0;
+            quizState.score = 0;
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            quizState.checked = false;
+            document.getElementById('quiz-feedback').className = "hidden";
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+            
+            const currentQ = masterQuizQuestions[quizState.activeIndex];
+            document.getElementById('quiz-progress').innerText = `Question ${quizState.activeIndex + 1} of 15`;
+            document.getElementById('quiz-score-live').innerText = `Current Score: ${quizState.score}`;
+            document.getElementById('quiz-question').innerText = currentQ.q;
+
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = '';
+
+            currentQ.o.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3 border border-slate-200 rounded-xl bg-slate-50 text-xs text-slate-800 font-bold hover:bg-slate-100 transition-all focus:outline-none";
+                btn.innerText = opt;
+                btn.onclick = () => validateAnswer(idx, btn);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function validateAnswer(chosenIdx, clickedElement) {
+            if(quizState.checked) return;
+            quizState.checked = true;
+
+            const currentQ = masterQuizQuestions[quizState.activeIndex];
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const optionButtons = document.getElementById('quiz-options').querySelectorAll('button');
+
+            if(chosenIdx === currentQ.a) {
+                quizState.score++;
+                clickedElement.className = "w-full text-left p-3 border-2 border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs font-black shadow-sm";
+                feedbackBox.innerHTML = `<strong>✨ Correct:</strong> ${currentQ.e}`;
+                feedbackBox.className = "p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-xs text-emerald-950 font-medium leading-relaxed";
+            } else {
+                clickedElement.className = "w-full text-left p-3 border-2 border-rose-500 bg-rose-50 text-rose-900 rounded-xl text-xs font-black shadow-sm";
+                optionButtons[currentQ.a].className = "w-full text-left p-3 border border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs font-bold";
+                feedbackBox.innerHTML = `<strong>⚠️ Correct Answer Breakdown:</strong> ${currentQ.e}`;
+                feedbackBox.className = "p-4 rounded-xl border bg-rose-50 border-rose-200 text-xs text-rose-950 font-medium leading-relaxed";
+            }
+
+            document.getElementById('quiz-score-live').innerText = `Current Score: ${quizState.score}`;
+            feedbackBox.classList.remove('hidden');
+            
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.innerText = quizState.activeIndex === masterQuizQuestions.length - 1 ? "Complete Evaluation" : "Next Question →";
+        }
+
+        function nextQuestion() {
+            if(quizState.activeIndex < masterQuizQuestions.length - 1) {
+                quizState.activeIndex++;
+                loadQuizQuestion();
+            } else {
+                document.getElementById('quiz-active').classList.add('hidden');
+                const finalPanel = document.getElementById('quiz-result');
+                finalPanel.classList.remove('hidden');
+                document.getElementById('quiz-final-score').innerText = `${quizState.score} / 15`;
+                
+                let comment = "Keep revising! Use the checklist and flashcards to build your mastery.";
+                if(quizState.score >= 12) comment = "Exceptional performance! You have demonstrated a solid understanding of the materials.";
+                else if(quizState.score >= 7) comment = "Good attempt! Re-run through the Analytical Coach calculations and try again.";
+                document.getElementById('quiz-performance-comment').innerText = comment;
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-intro').classList.remove('hidden');
+            quizState.activeIndex = 0;
+            quizState.score = 0;
+        }
+
+        // ENGINE APPARATUS INITIALIZATION
+        window.onload = function() {
+            renderAllModules();
+        };
+    </script>
+</body>
+</html>
